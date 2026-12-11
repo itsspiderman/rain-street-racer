@@ -72,4 +72,649 @@ html, body {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
   color: var(--fg);
+  /* The readouts sit over a bright sky as well as a dark street, so a soft
+     shadow keeps them legible either way. */
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.6);
 }
+
+
+
+/* The results card, opened when the race is finished. It keeps its own dark
+   panel, so its text is light whatever the system appearance. */
+.results {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(8, 6, 14, 0.85);
+  color: #f4f5f7;
+  text-align: center;
+}
+
+.results-title { font-size: 22px; font-weight: 700; margin-bottom: 4px; }
+.results-status { font-size: 13px; color: #9aa3b2; margin-bottom: 12px; }
+
+/* The points a finished race earned, under the place it finished in. It sits
+   where the season is counted, so it reads warm against the card. */
+.results-points {
+  margin: 2px 0 10px;
+  font-size: 14px;
+  font-weight: 700;
+  color: #ffd27a;
+}
+.results-list { display: flex; flex-direction: column; gap: 4px; }
+.results-row {
+  display: flex;
+  gap: 10px;
+  padding: 6px 8px;
+  border-radius: 8px;
+  text-align: left;
+  font-variant-numeric: tabular-nums;
+}
+.results-row.you { background: rgba(200, 16, 46, 0.4); font-weight: 700; }
+.results-pos { width: 36px; }
+.results-name { flex: 1; }
+.results-stats { margin-top: 12px; font-size: 15px; font-variant-numeric: tabular-nums; }
+
+/* The race's own times, each with a Best mark when it beat the saved record. */
+.bests {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.best-row { display: flex; align-items: baseline; gap: 8px; text-align: left; }
+.best-name { flex: 1; color: #9aa3b2; }
+.best-value { font-weight: 700; }
+
+.best-tag {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: rgba(255, 210, 122, 0.18);
+  color: #ffd27a;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* The title screen, centred over the rainy city. Like the results card it keeps
+   its own dark panel, so its text is light whatever the system appearance. */
+.start {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 24px 22px 20px;
+  border-radius: 20px;
+  background: rgba(8, 6, 14, 0.78);
+  color: #f4f5f7;
+  text-align: center;
+}
+
+.start-title {
+  font-size: 30px;
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+}
+
+.start-glyph {
+  width: 58px;
+  height: 30px;
+  margin: 8px auto 18px;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-size: contain;
+}
+
+.start-hint { margin-top: 12px; font-size: 12px; color: #9aa3b2; }
+
+.start-rows { margin-top: 18px; display: flex; flex-direction: column; gap: 6px; }
+
+.start-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
+.start-label { color: #9aa3b2; }
+.start-value { font-weight: 700; }
+
+
+/* Race radio: a rival's line in a dark pill over the street, so it reads against
+   the rain and the night. It never takes a tap meant for the canvas. */
+.banter {
+  padding: 8px 14px;
+  border-radius: 12px;
+  background: rgba(8, 6, 14, 0.72);
+  color: #f4f5f7;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.25;
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+/* #hud > * takes input; the radio pill is a readout and takes none. */
+#hud > .banter { pointer-events: none; }
+
+/* The last word, under the standings on the results card. */
+.results-banter {
+  margin-top: 10px;
+  font-size: 13px;
+  font-style: italic;
+  color: #9aa3b2;
+}
+
+.results-banter:empty { display: none; }
+
+
+/* The mini-map in the corner of the race screen: one dark frame holding the
+   chosen street's line and a dot per car. It is a readout, so it never takes a
+   tap meant for the canvas. */
+.minimap {
+  top: 108px;
+  right: 16px;
+  width: 104px;
+  height: 104px;
+  border-radius: 12px;
+  background: rgba(8, 6, 14, 0.62);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12);
+}
+
+.minimap svg { display: block; width: 100%; height: 100%; }
+
+#hud > .minimap { pointer-events: none; }
+
+
+/* The track choices on the start screen: two pills, the chosen one lit. */
+.track-label {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9aa3b2;
+}
+
+.track-choices {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.track-option {
+  flex: 1;
+  padding: 9px 6px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f5f7;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.track-option.on {
+  border-color: rgba(200, 16, 46, 0.95);
+  background: rgba(200, 16, 46, 0.45);
+}
+
+/* The coupe's paints, a short row of swatches under the track choices. The
+   chosen one is ringed, so the car's colour reads at a glance. */
+.paint-choices {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.paint-swatch {
+  width: 26px;
+  height: 26px;
+  border: none;
+  border-radius: 50%;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.16);
+}
+
+.paint-swatch.on {
+  box-shadow: 0 0 0 2px #f4f5f7, 0 0 0 5px rgba(244, 245, 247, 0.3);
+}
+
+/* The rivals' level: three pills under the paints, the chosen one lit. */
+.level-label {
+  margin-top: 16px;
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9aa3b2;
+}
+
+.level-choices,
+.mode-choices,
+.weather-choices,
+.sky-choices {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.level-option,
+.mode-option,
+.weather-option,
+.sky-option {
+  flex: 1;
+  padding: 7px 4px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  color: #f4f5f7;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.level-option.on,
+.mode-option.on,
+.weather-option.on,
+.sky-option.on {
+  border-color: rgba(200, 16, 46, 0.95);
+  background: rgba(200, 16, 46, 0.45);
+}
+
+
+/* The podium celebration, shown after the results card: a dark screen over the
+   rainy city, with the three steps and their coupes behind it. A tap anywhere
+   goes on to the next race, so the screen itself takes the tap. */
+.podium {
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 32px;
+  color: #f4f5f7;
+  background: radial-gradient(
+    105% 72% at 50% 44%,
+    rgba(6, 5, 10, 0.08) 0%,
+    rgba(6, 5, 10, 0.72) 58%,
+    rgba(4, 3, 8, 0.95) 100%
+  );
+}
+
+/* The place number over the roof of the player's coupe. It is placed in the
+   viewport's own pixels, from where the camera puts that coupe's roof. */
+.podium-place {
+  transform: translate(-50%, -100%);
+  font-size: 44px;
+  font-weight: 800;
+  line-height: 1;
+  color: #ffffff;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.85);
+  pointer-events: none;
+}
+
+/* The race's figures under the podium, and the words for a tap or a key. */
+.podium-stats {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #d6dbe6;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.9);
+}
+
+.podium-hint { font-size: 12px; color: #9aa3b2; }
+
+
+/* The Championship card: the season of the chosen street, opened over the start
+   screen. Like the other cards it keeps its own dark panel, so its text is light
+   whatever the system appearance, and a tap outside it closes it. */
+.championship {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(320px, calc(100% - 32px));
+  max-height: calc(100% - 32px);
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 16px;
+  background: rgba(8, 6, 14, 0.92);
+  color: #f4f5f7;
+  text-align: center;
+}
+
+.championship-street {
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #9aa3b2;
+}
+
+.championship-total {
+  margin-top: 4px;
+  font-size: 42px;
+  font-weight: 800;
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.championship-rows {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.championship-row {
+  display: flex;
+  gap: 10px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  text-align: left;
+  color: #d6dbe6;
+}
+
+.championship-place { width: 34px; color: #9aa3b2; }
+.championship-name { flex: 1; }
+.championship-points { font-weight: 700; color: #ffd27a; }
+
+.championship-empty { margin-top: 18px; font-size: 13px; color: #9aa3b2; }
+.championship-hint { margin-top: 12px; font-size: 12px; color: #9aa3b2; }
+
+
+/* The pause menu, the options over it and the way out of the race: one dark
+   card, with buttons wide and tall enough for a thumb. */
+.pause {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(300px, calc(100% - 32px));
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: rgba(8, 6, 14, 0.94);
+  color: #f4f5f7;
+  text-align: center;
+}
+
+.pause-title {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.pause-group { display: flex; flex-direction: column; gap: 10px; }
+
+.menu-button {
+  padding: 13px 12px;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f5f7;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.menu-button:active { background: rgba(200, 16, 46, 0.5); }
+
+.pause-question { margin-bottom: 2px; font-size: 14px; color: #d6dbe6; }
+
+/* The three ways on from the result card, side by side under it. */
+.results-menu { flex-direction: row; margin-top: 14px; gap: 8px; }
+.results-menu .menu-button { flex: 1; padding: 11px 6px; font-size: 13px; }
+
+
+/* The screen the game opens on, before anything of Three is drawn: the coupe on a
+   wet street under the rain in the game's own palette, and the bar that fills only
+   as fast as the game really loads. The small car on it rides the front of the
+   fill, so it drives with the loading rather than on a clock of its own. */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 0 24px calc(env(safe-area-inset-bottom) + 30px);
+  background: #07060d;
+  color: #f4f5f7;
+  transition: opacity 0.45s ease;
+}
+
+/* Once the game is drawing behind it, it is gone to a tap as well as to the eye. */
+.loading.loaded {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.loading-picture {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background:
+    radial-gradient(120% 55% at 50% 74%, rgba(255, 178, 90, 0.4) 0%, rgba(255, 178, 90, 0) 62%),
+    linear-gradient(#07060d 0%, #101527 58%, #1b1524 100%);
+}
+
+/* The rain across the whole picture: bands of streaks leaning along the fall,
+   moved down a band at a time so it reads as falling. */
+.loading-rain {
+  position: absolute;
+  inset: -25%;
+  background-image: repeating-linear-gradient(
+    transparent 0 26px,
+    rgba(191, 208, 255, 0.22) 26px 28px
+  );
+  transform: rotate(14deg);
+  animation: loading-fall 0.6s linear infinite;
+}
+
+@keyframes loading-fall {
+  from { background-position: 0 0; }
+  to { background-position: 0 28px; }
+}
+
+/* The street, running away from the watcher, with the painted edge lines on it. */
+.loading-road {
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: 150%;
+  height: 46%;
+  transform: translateX(-50%);
+  clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%);
+  background:
+    linear-gradient(90deg, transparent 0 3.6%, #d8d4c4 3.6% 4.2%, #1b1d24 4.2% 95.8%, #d8d4c4 95.8% 100%),
+    #1b1d24;
+}
+
+/* The coupe on the street, drawn from the same primitives it is built from: a
+   paint body, a dark cabin and two wheels. */
+.loading-coupe {
+  position: absolute;
+  left: 50%;
+  bottom: 24%;
+  width: 200px;
+  height: 66px;
+  transform: translateX(-50%);
+}
+
+.loading-coupe .body {
+  position: absolute;
+  inset: 22px 0 10px;
+  border-radius: 6px 16px 5px 5px;
+  background: linear-gradient(#e01b2f, #a50c21);
+  box-shadow: 0 10px 22px rgba(0, 0, 0, 0.55);
+}
+
+.loading-coupe .cabin {
+  position: absolute;
+  left: 34%;
+  right: 22%;
+  top: 2px;
+  height: 28px;
+  border-radius: 9px 13px 2px 2px;
+  background: #0a0c12;
+}
+
+.loading-coupe .wheel {
+  position: absolute;
+  bottom: 0;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: #0a0a0e;
+  box-shadow: inset 0 0 0 7px #17171d;
+}
+
+.loading-coupe .wheel.left { left: 24px; }
+.loading-coupe .wheel.right { right: 24px; }
+
+.loading-title {
+  position: absolute;
+  top: calc(env(safe-area-inset-top) + 20%);
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  color: #f4f5f7;
+  text-shadow: 0 2px 22px rgba(200, 16, 46, 0.65);
+}
+
+.loading-footer { position: relative; }
+
+.loading-bar {
+  position: relative;
+  height: 10px;
+  border-radius: 5px;
+  background: rgba(255, 255, 255, 0.16);
+}
+
+.loading-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 5px;
+  background: linear-gradient(90deg, #ff7a2a, #ffd27a);
+  transition: width 0.3s ease;
+}
+
+/* The small car on the bar: it sits on top of it at the front edge of the fill. */
+.loading-car {
+  position: absolute;
+  bottom: 10px;
+  left: 0%;
+  width: 36px;
+  height: 15px;
+  transform: translateX(-50%);
+  transition: left 0.3s ease;
+}
+
+.loading-car .body {
+  position: absolute;
+  inset: 6px 0 3px;
+  border-radius: 2px 6px 2px 2px;
+  background: #e01b2f;
+}
+
+.loading-car .cabin {
+  position: absolute;
+  left: 10px;
+  right: 12px;
+  top: 0;
+  height: 8px;
+  border-radius: 3px 4px 0 0;
+  background: #0a0c12;
+}
+
+.loading-car .wheel {
+  position: absolute;
+  bottom: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #0a0a0e;
+}
+
+.loading-car .wheel.left { left: 5px; }
+.loading-car .wheel.right { right: 5px; }
+
+.loading-text {
+  margin-top: 12px;
+  text-align: center;
+  font-size: 13px;
+  color: #9aa3b2;
+}
+
+
+/* The two screens a new player is asked on, and the same fields in the options
+   over the race: one dark card, a field wide enough to type in, and the button
+   under it. */
+.profile {
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(300px, calc(100% - 32px));
+  padding: 22px 20px;
+  border-radius: 18px;
+  background: rgba(8, 6, 14, 0.94);
+  color: #f4f5f7;
+  text-align: center;
+}
+
+.profile-title {
+  margin-bottom: 16px;
+  font-size: 22px;
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.profile-input {
+  width: 100%;
+  padding: 13px 14px;
+  margin-bottom: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #f4f5f7;
+  font: inherit;
+  font-size: 17px;
+  text-align: center;
+  /* The page itself takes no selection, but a field has to be typed in. */
+  -webkit-user-select: text;
+  user-select: text;
+}
+
+.profile-input::placeholder { color: #7b8494; }
+
+.profile-hint { min-height: 18px; font-size: 13px; color: #ff9d6b; }
+
+.profile-button {
+  width: 100%;
+  margin-top: 12px;
+  padding: 14px 12px;
+  border: none;
+  border-radius: 12px;
+  background: #c8102e;
+  color: #f4f5f7;
+  font: inherit;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.profile-button:active { filter: brightness(0.9); }
